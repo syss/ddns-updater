@@ -137,7 +137,9 @@ func (p *Provider) Update(ctx context.Context, client *http.Client, ip netip.Add
 	}
 	values := url.Values{}
 	values.Set("verbose", "true")
-	values.Set("domains", p.BuildDomainName())
+	// DuckDNS responds with KO for a subdomain of the domain,
+	// which always resolves to the addresses of the domain.
+	values.Set("domains", p.domain)
 	values.Set("token", p.token)
 	if ip.Is6() {
 		values.Set("ipv6", ip.String())
